@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gear Randomizer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        h1 {
+            text-align: center;
+            color: #e94560;
+            margin-bottom: 30px;
+        }
+        .loadout-card {
+            background: #16213e;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            display: none;
+        }
+        .item {
+            margin: 18px 0;
+            padding: 12px;
+            background: #0f3460;
+            border-radius: 8px;
+        }
+        .label {
+            color: #e94560;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .tier {
+            display: inline-block;
+            color: #fff;
+            background: #e94560;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .value {
+            font-size: 16px;
+        }
+        #generate-btn {
+            display: block;
+            width: 100%;
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        #generate-btn:hover {
+            background: #ff6b6b;
+        }
+        #generate-btn:active {
+            transform: scale(0.98);
+        }
+        .no-headset {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gear Randomizer</h1>
+
+    <button id="generate-btn">Generate Loadout</button>
+
+    <div id="loadout" class="loadout-card">
+        <div class="item">
+            <span class="label">Weapon</span>
+            <span class="tier" id="weapon-category"></span>
+            <span class="value" id="weapon-name"></span>
+        </div>
+        <div class="item">
+            <span class="label">Helmet</span>
+            <span class="tier" id="helmet-tier"></span>
+            <span class="value" id="helmet-name"></span>
+        </div>
+        <div class="item">
+            <span class="label">Body Armor</span>
+            <span class="tier" id="armor-tier"></span>
+            <span class="value" id="armor-name"></span>
+        </div>
+        <div class="item">
+            <span class="label">Headset</span>
+            <span class="value" id="headset-name"></span>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('generate-btn').addEventListener('click', () => {
+            fetch('/generate')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('loadout').style.display = 'block';
+
+                    document.getElementById('weapon-category').textContent = data.weapon.category;
+                    document.getElementById('weapon-name').textContent = data.weapon.weapon;
+
+                    document.getElementById('helmet-tier').textContent = data.helmet.tier;
+                    document.getElementById('helmet-name').textContent = data.helmet.helmet;
+
+                    document.getElementById('armor-tier').textContent = data.armor.tier;
+                    document.getElementById('armor-name').textContent = data.armor.armor;
+
+                    const headsetEl = document.getElementById('headset-name');
+                    if (data.headset) {
+                        headsetEl.textContent = data.headset;
+                        headsetEl.className = 'value';
+                    } else {
+                        headsetEl.textContent = 'Blocked by helmet!';
+                        headsetEl.className = 'value no-headset';
+                    }
+                });
+        });
+    </script>
+</body>
+</html>
