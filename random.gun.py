@@ -3,11 +3,12 @@ from flask import Flask
 
 app = Flask(__name__)
 
- 
-@app.route("/")
-def home():
+
+@app.route("/generate")
+def generate():
     # call your existing logic here
     return "Your loadout generator output"
+
 
 
 app.run(host="0.0.0.0", port=8080)
